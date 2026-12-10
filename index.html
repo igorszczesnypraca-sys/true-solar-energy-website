@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona Główna - True Solar Energy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+</head>
+<body>
+    <!-- Ekran ładowania (Preloader) -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-wrapper">
+                <img src="logo_bez_tla.png" alt="True Solar Energy Logo" class="logo">
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p data-i18n="preloader-text">Ładowanie czystej energii...</p>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="nav-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img light-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img dark-logo">
+                </a>
+            </div>
+            
+                        <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" data-i18n="nav-main">Główna</a></li>
+                <li><a href="oferta.html" class="nav-item" data-i18n="nav-offer">Oferta</a></li>
+                <li><a href="galeria.html" class="nav-item" data-i18n="nav-gallery">Galeria</a></li>
+                <li><a href="kontakt.html" class="nav-item btn-contact" data-i18n="nav-contact">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <!-- WYBÓR JĘZYKA W PRAWYM GÓRNYM ROGU -->
+                <div class="lang-menu" id="langMenu" title="Wybierz język">
+                    <div class="selected-lang">
+                        <span class="flag" id="currentFlag">🇵🇱</span> 
+                        <span class="lang-text" id="currentLangText">PL</span> 
+                        <span class="arrow">▼</span>
+                    </div>
+                    <ul>
+                         <!-- W menu rozwijanym: Flaga (jako tło CSS) + Tekst obok -->
+                        <li><a href="#" onclick="changeLanguage('pl', event)"><span class="fi fi-pl"></span> PL</a></li>
+                        <li><a href="#" onclick="changeLanguage('en', event)"><span class="fi fi-gb"></span> EN</a></li>
+                        <li><a href="#" onclick="changeLanguage('ua', event)"><span class="fi fi-ua"></span> UA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PŁYWAJĄCY SUWAK MOTYWU PIONOWY -->
+    <div class="theme-switch-wrapper floating" title="Zmień motyw">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <span class="moon">🌙</span>
+                <span class="sun">☀️</span>
+            </div>
+        </label>
+    </div>
+
+    
+    <!-- Sekcja Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero-title">Własny prąd prosto ze słońca</h1>
+            <p data-i18n="hero-desc">Fotowoltaika i magazyny energii w jednym miejscu. Projektujemy, montujemy i serwisujemy – Ty płacisz mniej za prąd.</p>
+            <div class="hero-buttons">
+                <a href="oferta.html" class="btn btn-hero" data-i18n="hero-btn">Poznaj naszą ofertę</a>
+                <a href="kontakt.html" class="btn btn-hero-outline" data-i18n="hero-btn2">Bezpłatna wycena</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS (Pasek + Treść) -->
+    <div class="section-bar-top">
+        <h2 data-i18n="about-title">O nas</h2>
+    </div>
+    <section class="about-section">
+        <div class="about-text" data-i18n="about-text">
+            TRUE SOLAR ENERGY to firma z Jedlni-Letniska, która pomaga domom i firmom przejść na czystą, tańszą energię. Zajmujemy się fotowoltaiką i magazynami energii – od pierwszej rozmowy i doboru urządzeń, przez formalności i pomoc w pozyskaniu dofinansowania, aż po montaż, zgłoszenie do operatora sieci i serwis. Każdy projekt dobieramy indywidualnie do zużycia energii, budynku i budżetu, tak aby inwestycja zwróciła się jak najszybciej.
+        </div>
+        <div class="about-image">
+            <img src="fotowoltaika.jpg" alt="Instalacje OZE">
+        </div>
+    </section>
+
+
+    <!-- DLACZEGO MY -->
+    <div class="section-bar">
+        <h2 data-i18n="why-title">Dlaczego my?</h2>
+    </div>
+    <section class="why-section">
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></div>
+                <h3 data-i18n="why-1-t">Wszystko w jednym miejscu</h3>
+                <p data-i18n="why-1-d">Projekt, formalności, montaż i serwis załatwisz u nas. Nie musisz szukać kilku wykonawców.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+                <h3 data-i18n="why-2-t">Rozwiązania szyte na miarę</h3>
+                <p data-i18n="why-2-d">Moc instalacji i urządzenia dobieramy na podstawie Twoich rachunków i potrzeb, a nie gotowego szablonu.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4M18 10v4"/></svg></div>
+                <h3 data-i18n="why-3-t">Pomoc w dofinansowaniu</h3>
+                <p data-i18n="why-3-d">Podpowiemy, z jakich programów dotacji i ulg możesz skorzystać, i pomożemy przygotować wniosek.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <h3 data-i18n="why-4-t">Sprawdzone urządzenia</h3>
+                <p data-i18n="why-4-d">Montujemy certyfikowane panele, falowniki i magazyny energii renomowanych producentów z gwarancją.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA (Pasek + Karty) -->
+    <div class="section-bar">
+        <h2 data-i18n="offer-title">Oferta</h2>
+    </div>
+    <section class="features">
+        <div class="feature-box">
+            <img src="fotowoltaika.jpg" alt="Fotowoltaika">
+            <h3 data-i18n="feat-photo">Fotowoltaika</h3>
+            <p data-i18n="feat-photo-desc">Własna elektrownia słoneczna dla domu i firmy – płać mniej za prąd.</p>
+            <a href="oferta-pv.html" class="btn btn-submit" style="margin-top: 15px; font-size: 0.9rem;" data-i18n="btn-more">Więcej</a>
+        </div>
+        <div class="feature-box">
+            <img src="magazyn.png" alt="Magazyny energii">
+            <h3 data-i18n="feat-mag">Magazyny energii</h3>
+            <p data-i18n="feat-mag-desc">Zachowaj energię ze słońca na wieczór i noc i bądź bardziej niezależny.</p>
+            <a href="oferta-mag.html" class="btn btn-submit" style="margin-top: 15px; font-size: 0.9rem;" data-i18n="btn-more">Więcej</a>
+        </div>
+    </section>
+
+    <!-- JAK DZIAŁAMY -->
+    <div class="section-bar">
+        <h2 data-i18n="steps-title">Jak działamy</h2>
+    </div>
+    <section class="steps-section">
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3 data-i18n="step-1-t">Bezpłatna konsultacja</h3>
+                <p data-i18n="step-1-d">Rozmawiamy o Twoich potrzebach i analizujemy rachunki za energię.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3 data-i18n="step-2-t">Projekt i wycena</h3>
+                <p data-i18n="step-2-d">Przygotowujemy dopasowany projekt instalacji z przejrzystą wyceną.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3 data-i18n="step-3-t">Montaż</h3>
+                <p data-i18n="step-3-d">Sprawnie montujemy i uruchamiamy instalację, dbając o porządek i bezpieczeństwo.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h3 data-i18n="step-4-t">Formalności i serwis</h3>
+                <p data-i18n="step-4-d">Załatwiamy zgłoszenia, pomagamy w dotacjach i zostajemy z Tobą po montażu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA (Pasek + 9 Prostokątów / Kwadratów) -->
+    <div class="section-bar">
+        <h2 data-i18n="gallery-title">Galeria</h2>
+    </div>
+    <section class="hex-gallery-home">
+        <div class="home-gallery-grid">
+            <div class="home-gallery-item">
+                <img src="fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="dom-fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="magazyn.png" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="dom-fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item center-item">
+                <img src="fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="magazyn.png" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="magazyn.png" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+            <div class="home-gallery-item">
+                <img src="dom-fotowoltaika.jpg" alt="Realizacja">
+                <div class="tint"></div>
+            </div>
+        </div>
+        <div class="hex-btn-container">
+            <a href="galeria.html" class="btn btn-submit" data-i18n="btn-more" style="font-size: 1.1rem; padding: 15px 40px;">Więcej informacji</a>
+        </div>
+    </section>
+    <!-- Sekcja Kontakt i Mapa -->
+    <div class="section-bar">
+        <h2 data-i18n="nav-contact">Kontakt</h2>
+    </div>
+    <section class="contact-map-section">
+        <div class="contact-map-container">
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.575940421041!2d21.33010927598673!3d51.4292160164126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47188aa11446ab1d%3A0x340160610fb062dc!2sAleksandrowska%201%2C%2026-630%20Jedlnia-Letnisko!5e0!3m2!1spl!2spl!4v1796064066370!5m2!1spl!2spl" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="info-box">
+                <h3 data-i18n="contact-title">Skontaktuj się z nami</h3>
+                <ul>
+                    <li>📍 ul. Aleksandrowska 1, 26-630 Jedlnia-Letnisko</li>
+                    <li>📞 +48 600 320 230</li>
+                    <li>✉️ biuro@truesolarenergy.pl</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo light-logo">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo dark-logo">
+                <p>TRUE SOLAR ENERGY sp. z o.o.<br>ul. Aleksandrowska 1, 26-630 Jedlnia-Letnisko</p>
+                <div class="footer-contact-details">
+                    <p><strong>Telefon/Fax:</strong> +48 600 320 230</p>
+                    <p><strong>E-mail:</strong> biuro@truesolarenergy.pl</p>
+                    <p><strong>NIP:</strong> 7963052431</p>
+                    <p><strong>REGON:</strong> 546170541</p>
+                    <p><strong>KRS:</strong> 0001278323</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="footer-menu">Menu</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav-main">Strona główna</a></li>
+                    <li><a href="oferta.html" data-i18n="nav-offer">Oferta</a></li>
+                    <li><a href="galeria.html" data-i18n="nav-gallery">Galeria</a></li>
+                    <li><a href="kontakt.html" data-i18n="nav-contact">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer-products">Produkty</h4>
+                <ul>
+                    
+                    <li><a href="oferta-pv.html" data-i18n="feat-photo">Fotowoltaika</a></li>
+                    <li><a href="oferta-mag.html" data-i18n="feat-mag">Magazyny energii</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-action">
+                <h4 data-i18n="footer-contact-title">Kontakt</h4>
+                <p data-i18n="footer-contact-desc">Skontaktuj się z nami</p>
+                <a href="kontakt.html" class="btn btn-footer" data-i18n="nav-contact">Kontakt ></a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                &copy; Copyright True Solar Energy 2026
+            </div>
+            <div class="footer-bottom-right">
+                &copy;Projekt i wykonanie: <a href="https://github.com/igorszczesnypraca-sys" target="_blank" rel="noopener noreferrer" title="GitHub – Igor Szczęsny"><strong>Igor Szczęsny</strong></a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

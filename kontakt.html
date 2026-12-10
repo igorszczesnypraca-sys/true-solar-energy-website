@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt - True Solar Energy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+</head>
+<body>
+    <!-- Ekran ładowania (Preloader) -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-wrapper">
+                <img src="logo_bez_tla.png" alt="True Solar Energy Logo" class="logo">
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p data-i18n="preloader-text">Ładowanie czystej energii...</p>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="nav-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img light-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img dark-logo">
+                </a>
+            </div>
+            
+                        <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" data-i18n="nav-main">Główna</a></li>
+                <li><a href="oferta.html" class="nav-item" data-i18n="nav-offer">Oferta</a></li>
+                <li><a href="galeria.html" class="nav-item" data-i18n="nav-gallery">Galeria</a></li>
+                <li><a href="kontakt.html" class="nav-item btn-contact" data-i18n="nav-contact">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <!-- WYBÓR JĘZYKA W PRAWYM GÓRNYM ROGU -->
+                <div class="lang-menu" id="langMenu" title="Wybierz język">
+                    <div class="selected-lang">
+                        <span class="flag" id="currentFlag">🇵🇱</span> 
+                        <span class="lang-text" id="currentLangText">PL</span> 
+                        <span class="arrow">▼</span>
+                    </div>
+                    <ul>
+                         <!-- W menu rozwijanym: Flaga (jako tło CSS) + Tekst obok -->
+                        <li><a href="#" onclick="changeLanguage('pl', event)"><span class="fi fi-pl"></span> PL</a></li>
+                        <li><a href="#" onclick="changeLanguage('en', event)"><span class="fi fi-gb"></span> EN</a></li>
+                        <li><a href="#" onclick="changeLanguage('ua', event)"><span class="fi fi-ua"></span> UA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PŁYWAJĄCY SUWAK MOTYWU PIONOWY -->
+    <div class="theme-switch-wrapper floating" title="Zmień motyw">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <span class="moon">🌙</span>
+                <span class="sun">☀️</span>
+            </div>
+        </label>
+    </div>
+
+    <!-- Sekcja Kontakt i Mapa -->
+    <section class="content-section" style="padding-bottom: 20px; min-height: auto;">
+        <h2 data-i18n="nav-contact">Kontakt</h2>
+    </section>
+    <section class="contact-map-section" style="padding-top: 0;">
+        <div class="contact-map-container">
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.575940421041!2d21.33010927598673!3d51.4292160164126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47188aa11446ab1d%3A0x340160610fb062dc!2sAleksandrowska%201%2C%2026-630%20Jedlnia-Letnisko!5e0!3m2!1spl!2spl!4v1796064066370!5m2!1spl!2spl" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="info-box">
+                <h3 data-i18n="contact-title">Skontaktuj się z nami</h3>
+                <ul>
+                    <li>📍 ul. Aleksandrowska 1, 26-630 Jedlnia-Letnisko</li>
+                    <li>📞 +48 600 320 230</li>
+                    <li>✉️ biuro@truesolarenergy.pl</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+	<section class="content-section contact-form-section" style="padding-top: 40px;">
+        <h2 data-i18n="contact-title">Skontaktuj się z nami</h2>
+        
+        <!-- Dodano id="ajaxForm" oraz usunięto action zewnętrzną -->
+        <form id="ajaxForm" class="contact-form" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="Nowa wiadomość ze strony WWW!">
+            <input type="text" name="name" placeholder="Imię i nazwisko" data-i18n-placeholder="contact-name" required>
+            <input type="email" name="email" placeholder="Adres e-mail" data-i18n-placeholder="contact-email" required>
+            <textarea name="message" placeholder="Twoja wiadomość" data-i18n-placeholder="contact-msg" rows="5" required></textarea>
+            <button type="submit" id="submitBtn" class="btn btn-submit" data-i18n="contact-send">Wyślij wiadomość</button>
+        </form>
+        
+        <!-- Komunikat o sukcesie (domyślnie ukryty) -->
+        <div id="formSuccessMsg" style="display: none; margin-top: 20px; padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 10px; font-weight: 600;">
+            Wiadomość została wysłana pomyślnie! Dziękujemy za kontakt.
+        </div>
+    </section>
+    
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo light-logo">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo dark-logo">
+                <p>TRUE SOLAR ENERGY sp. z o.o.<br>ul. Aleksandrowska 1, 26-630 Jedlnia-Letnisko</p>
+                <div class="footer-contact-details">
+                    <p><strong>Telefon/Fax:</strong> +48 600 320 230</p>
+                    <p><strong>E-mail:</strong> biuro@truesolarenergy.pl</p>
+                    <p><strong>NIP:</strong> 7963052431</p>
+                    <p><strong>REGON:</strong> 546170541</p>
+                    <p><strong>KRS:</strong> 0001278323</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="footer-menu">Menu</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav-main">Strona główna</a></li>
+                    <li><a href="oferta.html" data-i18n="nav-offer">Oferta</a></li>
+                    <li><a href="galeria.html" data-i18n="nav-gallery">Galeria</a></li>
+                    <li><a href="kontakt.html" data-i18n="nav-contact">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer-products">Produkty</h4>
+                <ul>
+                    
+                    <li><a href="oferta-pv.html" data-i18n="feat-photo">Fotowoltaika</a></li>
+                    <li><a href="oferta-mag.html" data-i18n="feat-mag">Magazyny energii</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-action">
+                <h4 data-i18n="footer-contact-title">Kontakt</h4>
+                <p data-i18n="footer-contact-desc">Skontaktuj się z nami</p>
+                <a href="kontakt.html" class="btn btn-footer" data-i18n="nav-contact">Kontakt ></a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                &copy; Copyright True Solar Energy 2026
+            </div>
+            <div class="footer-bottom-right">
+                &copy;Projekt i wykonanie: <a href="https://github.com/igorszczesnypraca-sys" target="_blank" rel="noopener noreferrer" title="GitHub – Igor Szczęsny"><strong>Igor Szczęsny</strong></a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+	
+	<script>
+        document.getElementById('ajaxForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Zatrzymuje domyślne przeładowanie strony
+            
+            const form = this;
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('formSuccessMsg');
+            
+            // Zablokuj przycisk na czas wysyłania
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            
+            const formData = new FormData(form);
+            
+            fetch('https://formsubmit.co/ajax/biuro@truesolarenergy.pl', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success == "true" || data.success) {
+                    form.reset(); // Wyczyść pola formularza
+                    form.style.display = 'none'; // Schowaj formularz
+                    successMsg.style.display = 'block'; // Pokaż komunikat o sukcesie
+                } else {
+                    alert('Wystąpił błąd podczas wysyłania wiadomości. Spróbuj ponownie.');
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                }
+            })
+            .catch(error => {
+                console.error('Błąd:', error);
+                alert('Wystąpił błąd połączenia.');
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            });
+        });
+    </script>
+	
+</body>
+</html>

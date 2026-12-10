@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona Główna - True Solar Energy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+</head>
+<body>
+    <!-- Ekran ładowania (Preloader) -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-wrapper">
+                <img src="logo_bez_tla.png" alt="True Solar Energy Logo" class="logo">
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p data-i18n="preloader-text">Ładowanie czystej energii...</p>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="nav-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img light-logo">
+                    <img src="logo_z_textem.png" alt="True Solar Energy" class="logo-img dark-logo">
+                </a>
+            </div>
+            
+                        <ul class="nav-links">
+                <li><a href="index.html" class="nav-item" data-i18n="nav-main">Główna</a></li>
+                <li><a href="oferta.html" class="nav-item" data-i18n="nav-offer">Oferta</a></li>
+                <li><a href="galeria.html" class="nav-item" data-i18n="nav-gallery">Galeria</a></li>
+                <li><a href="kontakt.html" class="nav-item btn-contact" data-i18n="nav-contact">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <!-- WYBÓR JĘZYKA W PRAWYM GÓRNYM ROGU -->
+                <div class="lang-menu" id="langMenu" title="Wybierz język">
+                    <div class="selected-lang">
+                        <span class="flag" id="currentFlag">🇵🇱</span> 
+                        <span class="lang-text" id="currentLangText">PL</span> 
+                        <span class="arrow">▼</span>
+                    </div>
+                    <ul>
+                         <!-- W menu rozwijanym: Flaga (jako tło CSS) + Tekst obok -->
+                        <li><a href="#" onclick="changeLanguage('pl', event)"><span class="fi fi-pl"></span> PL</a></li>
+                        <li><a href="#" onclick="changeLanguage('en', event)"><span class="fi fi-gb"></span> EN</a></li>
+                        <li><a href="#" onclick="changeLanguage('ua', event)"><span class="fi fi-ua"></span> UA</a></li>
+                    </ul>
+                </div>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- PŁYWAJĄCY SUWAK MOTYWU PIONOWY -->
+    <div class="theme-switch-wrapper floating" title="Zmień motyw">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+                <span class="moon">🌙</span>
+                <span class="sun">☀️</span>
+            </div>
+        </label>
+    </div>
+
+    <section class="service-detail-section">
+        <div class="service-detail-container">
+            <img src="fotowoltaika.jpg" alt="Produkt" class="service-image">
+            <h2 data-i18n="offer-pv-title">Nazwa</h2>
+            
+            <div class="price-box">
+                <h4 data-i18n="price-label">Przykładowa cena:</h4>
+                <div class="price" data-i18n="price-pv">od --- PLN</div>
+            </div>
+            
+            <p data-i18n="detail-pv-desc">Instalacja fotowoltaiczna zamienia światło słoneczne w prąd, który zasila Twój dom lub firmę. Montujemy instalacje na dachach skośnych i płaskich oraz na gruncie. Zanim cokolwiek zaproponujemy, analizujemy Twoje zużycie energii, nasłonecznienie i konstrukcję dachu, żeby dobrać optymalną moc – bez przewymiarowania i niepotrzebnych kosztów.</p>
+
+            <div class="detail-lists">
+                <div class="detail-list-box">
+                    <h3 data-i18n="benefits-title">Co zyskujesz</h3>
+                    <ul class="detail-list benefits">
+                        <li data-i18n="pv-b1">Znacznie niższe rachunki za prąd</li>
+                        <li data-i18n="pv-b2">Ochronę przed rosnącymi cenami energii</li>
+                        <li data-i18n="pv-b3">Wyższą wartość nieruchomości</li>
+                        <li data-i18n="pv-b4">Możliwość rozbudowy o magazyn energii</li>
+                        <li data-i18n="pv-b5">Czystą energię bez emisji CO₂</li>
+                    </ul>
+                </div>
+                <div class="detail-list-box">
+                    <h3 data-i18n="scope-title">Co obejmuje usługa</h3>
+                    <ul class="detail-list scope">
+                        <li data-i18n="pv-s1">Bezpłatny audyt i dobór mocy instalacji</li>
+                        <li data-i18n="pv-s2">Projekt i komplet formalności</li>
+                        <li data-i18n="pv-s3">Montaż paneli, falownika i zabezpieczeń</li>
+                        <li data-i18n="pv-s4">Zgłoszenie instalacji do operatora sieci</li>
+                        <li data-i18n="pv-s5">Pomoc w pozyskaniu dofinansowania</li>
+                        <li data-i18n="pv-s6">Serwis i wsparcie po montażu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <a href="kontakt.html" class="btn btn-submit" data-i18n="nav-contact" style="font-size: 1.1rem; padding: 15px 40px;">Kontakt</a>
+        </div>
+    </section>
+<footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo light-logo">
+                <img src="logo_z_textem.png" alt="True Solar Energy" class="footer-logo dark-logo">
+                <p>TRUE SOLAR ENERGY sp. z o.o.<br>ul. Aleksandrowska 1, 26-630 Jedlnia-Letnisko</p>
+                <div class="footer-contact-details">
+                    <p><strong>Telefon/Fax:</strong> +48 600 320 230</p>
+                    <p><strong>E-mail:</strong> biuro@truesolarenergy.pl</p>
+                    <p><strong>NIP:</strong> 7963052431</p>
+                    <p><strong>REGON:</strong> 546170541</p>
+                    <p><strong>KRS:</strong> 0001278323</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-i18n="footer-menu">Menu</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav-main">Strona główna</a></li>
+                    <li><a href="oferta.html" data-i18n="nav-offer">Oferta</a></li>
+                    <li><a href="galeria.html" data-i18n="nav-gallery">Galeria</a></li>
+                    <li><a href="kontakt.html" data-i18n="nav-contact">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer-products">Produkty</h4>
+                <ul>
+                    
+                    <li><a href="oferta-pv.html" data-i18n="feat-photo">Fotowoltaika</a></li>
+                    <li><a href="oferta-mag.html" data-i18n="feat-mag">Magazyny energii</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-action">
+                <h4 data-i18n="footer-contact-title">Kontakt</h4>
+                <p data-i18n="footer-contact-desc">Skontaktuj się z nami</p>
+                <a href="kontakt.html" class="btn btn-footer" data-i18n="nav-contact">Kontakt ></a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                &copy; Copyright True Solar Energy 2026
+            </div>
+            <div class="footer-bottom-right">
+                &copy;Projekt i wykonanie: <a href="https://github.com/igorszczesnypraca-sys" target="_blank" rel="noopener noreferrer" title="GitHub – Igor Szczęsny"><strong>Igor Szczęsny</strong></a>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
